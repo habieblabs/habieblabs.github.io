@@ -1,4 +1,9 @@
 /* Gaya khusus esai kabut asap; terisolasi dari halaman lain. */
+/* Sampul: crop lanskap, dan jangan perbesar melewati resolusi sumber 500 px. */
+.kabut-essay .article-cover{width:min(100%,620px);margin:0 auto 55px;overflow:hidden;}
+.kabut-essay .article-cover img{display:block;width:100%;max-width:500px;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 60%;margin:0 auto;}
+.kabut-essay .article-cover figcaption{max-width:500px;margin:9px auto 0;}
+
 .kabut-essay .article-visual{margin:2.8rem auto 3.1rem;}
 .kabut-essay .article-visual img{display:block;width:100%;height:auto;max-width:100%;}
 .kabut-essay .article-visual--illustration{width:min(680px,100%);}
