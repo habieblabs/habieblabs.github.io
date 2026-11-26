@@ -1,0 +1,58 @@
+{
+  "title": "Stage 9B interactive map data for the kabut asap essay",
+  "analysis_window_wib": "2026-09-01 to 2026-09-07",
+  "source": "User's Stage 9B outputs from CLASS Action Land Fire project",
+  "maps": {
+    "map1": {
+      "viirs_observations": 29319,
+      "aai_positive_observations": 24327,
+      "aai_positive_cells": 3734,
+      "aai_negative_cells": 1003,
+      "aai_positive_union_burned_observations": 2146,
+      "aai_positive_union_unburned_observations": 2311,
+      "aai_positive_union_nodata_observations": 19870,
+      "union_burned_native_pixels": 2660,
+      "union_burned_components": 554,
+      "union_source": "VNP64A1 or MCD64A1; binary native-grid union",
+      "sampling_crs": "+proj=sinu +lon_0=0 +x_0=0 +y_0=0 +R=6371007.181 +units=m +no_defs +type=crs",
+      "interpretation": [
+        "VIIRS features are satellite observations, not independent fire events.",
+        "Positive Sentinel-5P AAI indicates UV-absorbing aerosol, not smoke-specific identification.",
+        "Union NoData does not mean unburned.",
+        "Spatial overlap does not establish ignition source, responsibility, or legal causation."
+      ]
+    },
+    "map2": {
+      "aoi_cells": 43,
+      "pm25_mean7d_mean_ug_m3": 62.93528504748097,
+      "pm25_min_ug_m3": 20.436291070222463,
+      "pm25_median_ug_m3": 61.18193482338305,
+      "pm25_p90_ug_m3": 91.0444167117117,
+      "pm25_max_ug_m3": 101.71215207229375,
+      "wind_mean_speed_ms": 1.0320054881930196,
+      "wind_mean_u10m_ms": -0.6380232558139534,
+      "wind_mean_v10m_ms": 0.7843023255813953,
+      "wind_mean_bearing_to_deg": 320.8719396438778,
+      "grid_resolution_degrees": 0.5389891704717129,
+      "source_valid_rectangular_cells": 62,
+      "method": "Retain cells whose centre falls inside the provincial boundary; clip display geometries to boundary.",
+      "interpretation": [
+        "MERRA-2 is coarse atmospheric reanalysis, not ground-monitor measurement.",
+        "Grid is about 0.539 degrees (~60 km); do not infer village- or household-level conditions.",
+        "Wind arrows represent a seven-day mean vector with fixed schematic length, not plume trajectories."
+      ]
+    }
+  },
+  "data_files": [
+    "tulisan/dulu-kabut-asap-berarti-libur-sekolah.html",
+    "assets/kabut-asap-interactive-maps.js",
+    "assets/kabut-asap-interactive-maps.css",
+    "assets/maps/kalteng-boundary.geojson.gz",
+    "assets/maps/map1-viirs-points.geojson.gz",
+    "assets/maps/map1-aai-positive-cells.geojson.gz",
+    "assets/maps/map1-aai-negative-cells.geojson.gz",
+    "assets/maps/map1-union-burned.geojson.gz",
+    "assets/maps/map2-pm25-wind-cells.geojson.gz",
+    "assets/maps/map2-wind-vectors.geojson.gz"
+  ]
+}

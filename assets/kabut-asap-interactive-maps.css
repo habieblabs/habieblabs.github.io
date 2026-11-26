@@ -1,0 +1,47 @@
+/* Interactive Stage 9B maps: editorial frame, spacious map canvas, accessible controls. */
+.kabut-essay .interactive-map-section{width:min(1120px,calc(100vw - 48px));max-width:none;position:relative;left:50%;transform:translateX(-50%);margin:3.4rem 0 3.7rem;color:var(--ink);}
+.kabut-essay .interactive-map-heading{margin:0 0 1rem;max-width:900px;}
+.kabut-essay .interactive-map-heading .eyebrow{margin:0 0 .55rem;}
+.kabut-essay .interactive-map-heading h3{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;font-size:clamp(25px,3.4vw,38px);line-height:1.08;margin:0 0 .65rem;color:var(--ink);}
+.kabut-essay .interactive-map-heading p{font-family:var(--sans);font-size:.93rem;line-height:1.55;color:var(--muted);margin:0;max-width:780px;}
+.kabut-essay .interactive-map-shell{background:#f4f3ec;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 28px rgba(28,39,35,.07);}
+.kabut-essay .interactive-map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#f8f7f1;border-bottom:1px solid var(--line);font:11px/1.4 var(--sans);color:var(--muted);}
+.kabut-essay .map-fullscreen-button{appearance:none;border:1px solid #cfd5cc;border-radius:5px;background:#fff;color:#2c433a;padding:7px 10px;font:600 11px var(--sans);cursor:pointer;white-space:nowrap;}
+.kabut-essay .map-fullscreen-button:hover{background:#edf1ea;border-color:#9ba99d;}
+.kabut-essay .interactive-map{width:100%;height:clamp(460px,62vw,650px);background:#e5e8df;position:relative;z-index:0;}
+.kabut-essay .interactive-map .leaflet-container{font-family:var(--sans);}
+.kabut-essay .interactive-map .leaflet-control-layers{border:1px solid #cbd2c9;border-radius:7px;box-shadow:0 2px 10px rgba(0,0,0,.12);font:12px/1.45 var(--sans);}
+.kabut-essay .interactive-map .leaflet-control-layers-expanded{padding:9px 11px;background:rgba(255,255,250,.96);}
+.kabut-essay .interactive-map .leaflet-control-layers label{margin:3px 0;}
+.kabut-essay .interactive-map .leaflet-control-attribution{font:10px/1.3 var(--sans);}
+.kabut-essay .interactive-map .leaflet-popup-content-wrapper{border-radius:7px;}
+.kabut-essay .interactive-map .leaflet-popup-content{margin:11px 13px;min-width:210px;max-width:330px;}
+.kabut-essay .stage9b-popup{font:12px/1.45 var(--sans);color:#283b35;}
+.kabut-essay .stage9b-popup table{border-collapse:collapse;width:100%;}
+.kabut-essay .stage9b-popup th,.kabut-essay .stage9b-popup td{padding:5px 4px;border-bottom:1px solid #e6e9e2;vertical-align:top;text-align:left;}
+.kabut-essay .stage9b-popup th{font-weight:600;color:#6d7971;width:45%;}
+.kabut-essay .stage9b-popup td{font-weight:600;color:#263d35;}
+.kabut-essay .interactive-map-loading,.kabut-essay .interactive-map-error{height:100%;min-height:300px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:24px;font:13px/1.5 var(--sans);color:#536259;}
+.kabut-essay .interactive-map-error strong{font:600 16px var(--sans);color:#283c34;}
+.kabut-essay .interactive-map-error span{max-width:480px;}
+.kabut-essay .map-retry{border:1px solid #bfc9bf;border-radius:5px;background:#fff;padding:8px 13px;font:600 12px var(--sans);color:#2d4639;cursor:pointer;}
+.kabut-essay .map-stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0;}
+.kabut-essay .map-stat{background:#f4f5ef;border:1px solid #e1e5dc;border-radius:7px;padding:10px 12px;min-width:0;}
+.kabut-essay .map-stat strong{display:block;font:600 clamp(17px,2vw,23px)/1.2 var(--serif);color:#294239;letter-spacing:-.02em;}
+.kabut-essay .map-stat span{display:block;margin-top:4px;font:10px/1.4 var(--sans);color:var(--muted);}
+.kabut-essay .map-legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 0;font:11px/1.4 var(--sans);color:var(--muted);}
+.kabut-essay .map-legend-gradient{width:170px;height:9px;border-radius:10px;background:linear-gradient(90deg,#eaf1f3,#b9dce0,#e7d28a,#e99a58,#d65e50,#68415f);border:1px solid rgba(40,55,48,.12);}
+.kabut-essay .map-notes{font:12px/1.6 var(--sans);color:var(--muted);margin:12px 0 0;max-width:1000px;}
+.kabut-essay .map-notes strong{color:#42564c;}
+.kabut-essay .interactive-map-shell:fullscreen{background:#f4f3ec;padding:14px;display:flex;flex-direction:column;}
+.kabut-essay .interactive-map-shell:fullscreen .interactive-map{height:calc(100vh - 70px);flex:1;}
+.kabut-essay .interactive-map-shell.map-expanded{position:fixed;inset:12px;z-index:9999;width:auto;left:12px;transform:none;height:calc(100vh - 24px);display:flex;flex-direction:column;}
+.kabut-essay .interactive-map-shell.map-expanded .interactive-map{flex:1;height:auto;}
+@media(max-width:760px){
+ .kabut-essay .interactive-map-section{width:calc(100vw - 28px);margin:2.7rem 0 3rem;}
+ .kabut-essay .interactive-map{height:540px;}
+ .kabut-essay .map-stat-row{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .kabut-essay .interactive-map-toolbar{align-items:flex-start;}
+ .kabut-essay .interactive-map-toolbar span{max-width:65%;}
+ .kabut-essay .interactive-map .leaflet-control-layers-expanded{max-width:180px;}
+}

@@ -12,6 +12,10 @@
 <script defer src="/assets/site.js"></script>
 <meta property="og:type" content="article"><meta property="og:title" content="Dulu Kabut Asap Berarti Libur Sekolah. Sekarang Saya Ingin Menggugatnya."><meta property="og:description" content="Esai tentang kabut asap, pembacaan spasial karhutla, dan gugatan kolektif. "><meta property="og:url" content="https://habieblabs.github.io/tulisan/dulu-kabut-asap-berarti-libur-sekolah.html"><meta property="og:image" content="https://habieblabs.github.io/assets/ilustrasi-kabut-asap-sekolah.webp">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dulu Kabut Asap Berarti Libur Sekolah. Sekarang Saya Ingin Menggugatnya."><meta name="twitter:description" content="Esai tentang kabut asap, pembacaan spasial karhutla, dan gugatan kolektif."><meta name="twitter:image" content="https://habieblabs.github.io/assets/ilustrasi-kabut-asap-sekolah.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="/assets/kabut-asap-interactive-maps.css">
+<script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script defer src="/assets/kabut-asap-interactive-maps.js"></script>
 </head>
 <body class="article-page kabut-essay">
 <a class="skip-link" href="#main">Lewati ke konten</a><div class="reading-progress" aria-hidden="true"><span id="reading-progress-fill"></span></div>
@@ -47,8 +51,26 @@
 <p>Untuk mendekati persoalan itu, kami menggabungkan data deteksi VIIRS dengan Sentinel-5P Absorbing Aerosol Index atau AAI. Indeks ini digunakan untuk mengidentifikasi aerosol penyerap radiasi ultraviolet di atmosfer. Dalam konteks kebakaran hutan dan lahan, aerosol tersebut dapat mencakup partikel yang berkaitan dengan asap. Namun, AAI juga dapat dipengaruhi aerosol lain, seperti debu. Jadi, nilai AAI positif tidak otomatis membuktikan bahwa suatu wilayah sedang mengalami paparan asap kebakaran.</p>
 <p>Pada periode 1–7 September 2026 di Kalimantan Tengah, peta ini merangkum 29.319 observasi deteksi VIIRS. Sebanyak 24.327 observasi berada pada sel dengan nilai Sentinel-5P AAI positif. Dari kelompok observasi pada sel AAI positif tersebut, 2.146 juga beririsan secara spasial dengan piksel union-burned yang ditampilkan pada peta.</p>
 <p>Angka-angka ini bukan jumlah kebakaran dan bukan pula jumlah kejadian asap yang berdiri sendiri. Unit yang dihitung juga perlu dibedakan: 29.319 adalah observasi deteksi VIIRS, 24.327 adalah observasi pada sel AAI positif, sedangkan 2.146 menunjukkan irisan observasi pada sel AAI positif dengan piksel union-burned. AAI positif merupakan indikasi aerosol penyerap UV, bukan identifikasi spesifik asap kebakaran. NoData juga tidak berarti wilayah tersebut tidak terbakar.</p>
-<figure class="article-visual article-visual--map"><img src="/assets/peta-viirs-aai-area-terbakar.webp" alt="Peta Kalimantan Tengah yang menunjukkan sebaran observasi VIIRS, indikasi Sentinel-5P AAI positif, dan area union-burned pada 1–7 September 2026." loading="lazy" decoding="async"><figcaption><strong>Peta 1.</strong> Deteksi aktif, indikasi aerosol, dan area terbakar di Kalimantan Tengah, 1–7 September 2026. Peta memperlihatkan hubungan spasial antarindikator, bukan identifikasi sumber api atau pengukuran paparan individual.</figcaption></figure>
-<p>Peta 1. Sebaran observasi VIIRS, sel AAI positif, dan area terbakar di Kalimantan Tengah pada 1–7 September 2026. Peta ini menunjukkan hubungan spasial antar indikator.</p>
+<section class="interactive-map-section" aria-labelledby="map1-interactive-title">
+  <header class="interactive-map-heading">
+    <p class="eyebrow">PETA INTERAKTIF · 01 / VIIRS + S5P AAI + BURNED AREA</p>
+    <h3 id="map1-interactive-title">Deteksi aktif, aerosol, dan jejak area terbakar</h3>
+    <p>Kalimantan Tengah · 1–7 September 2026. Nyalakan atau matikan layer melalui kontrol di sisi kanan peta. Klik titik atau sel untuk membaca atribut yang tersedia.</p>
+  </header>
+  <div class="interactive-map-shell">
+    <div class="interactive-map-toolbar"><span>Basemap OpenStreetMap · Layer analisis Stage 9B</span><button class="map-fullscreen-button" type="button" data-map-fullscreen="map1-interactive-map">Perbesar peta ⛶</button></div>
+    <div id="map1-interactive-map" class="interactive-map" data-map-kind="map1" role="region" aria-label="Peta interaktif deteksi VIIRS, sel Sentinel-5P AAI, dan area union-burned Kalimantan Tengah"></div>
+    <noscript><img src="/assets/peta-viirs-aai-area-terbakar.webp" alt="Peta statis Stage 9B tentang observasi VIIRS, sel AAI positif, dan area union-burned di Kalimantan Tengah." style="display:block;width:100%;height:auto"></noscript>
+  </div>
+  <div class="map-stat-row" aria-label="Ringkasan indikator Peta 1">
+    <div class="map-stat"><strong>29.319</strong><span>Observasi deteksi VIIRS</span></div>
+    <div class="map-stat"><strong>24.327</strong><span>Observasi pada sel AAI positif</span></div>
+    <div class="map-stat"><strong>3.734</strong><span>Sel AAI positif dengan deteksi VIIRS</span></div>
+    <div class="map-stat"><strong>2.660</strong><span>Piksel native union-burned</span></div>
+  </div>
+  <p class="map-notes"><strong>Cara membaca:</strong> dari 24.327 observasi pada sel AAI positif, 2.146 beririsan dengan piksel union-burned bernilai 1, 2.311 berada pada piksel bernilai 0, dan 19.870 berada pada area NoData. NoData bukan berarti tidak terbakar. AAI positif menunjukkan aerosol penyerap UV, bukan identifikasi spesifik asap kebakaran. Titik VIIRS merupakan observasi, bukan jumlah kejadian api yang independen. Tumpang susun spasial tidak membuktikan sumber penyalaan atau tanggung jawab hukum.</p>
+  <figcaption class="map-notes"><strong>Peta 1.</strong> Layer titik, grid AAI, dan union-burned merupakan keluaran analisis Stage 9B. Area union-burned adalah gabungan deteksi VNP64A1 atau MCD64A1 untuk jendela pengamatan ini.</figcaption>
+</section>
 <p>Nah sekarang kalau jejak aerosol itu berada di atmosfer, berapa banyak manusia yang tinggal di wilayah yang bersinggungan dengan sinyal tersebut?</p>
 <p>Untuk itu, lapisan AAI dibandingkan dengan GHSL, sebuah dataset pemodelan distribusi penduduk tahun 2025. Hasil penyaringan spasial menunjukkan perkiraan sekitar 93.444 penduduk berada pada sel-sel peta yang memiliki dua sinyal sekaligus: AAI positif dan setidaknya satu deteksi VIIRS.</p>
 <p>Sekali lagi, angka ini bukan berarti 93.444 orang terbukti mengalami gangguan pernapasan, atau menderita penyakit tertentu. Ini adalah perkiraan jumlah penduduk yang secara spasial berada pada sel-sel yang memuat kedua sinyal tersebut. AAI sendiri memiliki resolusi yang jauh lebih kasar daripada data populasi GHSL, sehingga hasil ini lebih tepat dibaca sebagai penyaringan awal, bukan pengukuran paparan individu.</p>
@@ -57,8 +79,27 @@
 <p>Saya lalu mencoba melihat kondisi atmosfer menggunakan data MERRA-2 dari NASA. Berbeda dengan VIIRS dan Sentinel-5P, MERRA-2 merupakan produk reanalisis yang menggabungkan berbagai pengamatan dengan pemodelan atmosfer. Kami menggunakannya untuk membaca dua hal: perkiraan konsentrasi PM2.5 dan arah angin selama periode pengamatan.</p>
 <p>Pada raster MERRA-2 yang digunakan dalam analisis, panel peta merangkum rerata PM2.5 tujuh hari sebesar 62,9 mikrogram per meter kubik pada 43 sel AOI valid. Angka ini merupakan hasil reanalisis, bukan pengukuran stasiun pemantauan kualitas udara. Resolusi grid keluaran MERRA-2 juga sangat kasar, sekitar 0,539 derajat atau kurang lebih puluhan kilometer per sel. Karena itu, data ini tidak bisa digunakan untuk menyimpulkan kondisi udara pada satu desa atau satu rumah tertentu.</p>
 <p>Kami juga memeriksa komponen angin pada ketinggian 10 meter dan 50 meter. Bahkan dalam prosesnya, kami menemukan bahwa pita arah angin dari pengolahan awal tidak konsisten dengan komponen kecepatan angin U dan V. Arah angin kemudian dihitung ulang dari kedua komponen tersebut. Setelah koreksi, vektor rata-rata pada sel-sel yang valid menunjukkan arah umum menuju barat laut.</p>
-<figure class="article-visual article-visual--map"><img src="/assets/peta-pm25-arah-angin-merra2.webp" alt="Peta rerata PM2.5 tujuh hari dan vektor arah angin 10 meter berdasarkan reanalisis MERRA-2 di Kalimantan Tengah pada 1–7 September 2026." loading="lazy" decoding="async"><figcaption><strong>Peta 2.</strong> Rerata PM2.5 tujuh hari dan arah angin 10 meter berdasarkan MERRA-2 di Kalimantan Tengah. Panjang panah bersifat skematis, bukan skala kecepatan. Grid memberikan konteks regional.</figcaption></figure>
-<p>Peta 2. Rerata PM2.5 tujuh hari berdasarkan MERRA-2 dan vektor arah angin 10 meter di Kalimantan Tengah. Panjang panah pada peta bersifat skematis, bukan skala kecepatan. Data MERRA-2 memberikan konteks regional.</p>
+<section class="interactive-map-section" aria-labelledby="map2-interactive-title">
+  <header class="interactive-map-heading">
+    <p class="eyebrow">PETA INTERAKTIF · 02 / MERRA-2 PM2.5 + WIND</p>
+    <h3 id="map2-interactive-title">Konteks kualitas udara dan arah angin</h3>
+    <p>Kalimantan Tengah · 1–7 September 2026. Grid MERRA-2 ditampilkan pada resolusi regional. Klik sel atau panah untuk melihat nilai grid dan komponen anginnya.</p>
+  </header>
+  <div class="interactive-map-shell">
+    <div class="interactive-map-toolbar"><span>Basemap OpenStreetMap · Grid MERRA-2 dan vektor angin 10 meter</span><button class="map-fullscreen-button" type="button" data-map-fullscreen="map2-interactive-map">Perbesar peta ⛶</button></div>
+    <div id="map2-interactive-map" class="interactive-map" data-map-kind="map2" role="region" aria-label="Peta interaktif konsentrasi PM2.5 dan arah angin MERRA-2 di Kalimantan Tengah"></div>
+    <noscript><img src="/assets/peta-pm25-arah-angin-merra2.webp" alt="Peta statis Stage 9B tentang rerata PM2.5 dan vektor angin 10 meter berdasarkan MERRA-2 di Kalimantan Tengah." style="display:block;width:100%;height:auto"></noscript>
+  </div>
+  <div class="map-stat-row" aria-label="Ringkasan indikator Peta 2">
+    <div class="map-stat"><strong>62,9</strong><span>Rerata PM2.5 7 hari · µg/m³</span></div>
+    <div class="map-stat"><strong>43 sel</strong><span>Sel grid dengan pusat di dalam AOI</span></div>
+    <div class="map-stat"><strong>1,03 m/s</strong><span>Kecepatan angin 10 m rata-rata</span></div>
+    <div class="map-stat"><strong>320,9°</strong><span>Bearing vektor angin TO</span></div>
+  </div>
+  <div class="map-legend"><strong>PM2.5 (µg/m³)</strong><span>20,4</span><span class="map-legend-gradient" aria-hidden="true"></span><span>101,7</span><span>Rerata AOI: 62,9</span></div>
+  <p class="map-notes"><strong>Batas interpretasi:</strong> MERRA-2 merupakan reanalisis atmosfer, bukan hasil pengukuran stasiun. Grid target berukuran sekitar 0,539° atau kurang lebih 60 km per sel, sehingga tidak tepat untuk menyimpulkan kualitas udara pada tingkat desa atau rumah. Panjang panah angin dibuat skematis dengan panjang tetap; panah menunjukkan bearing vektor rata-rata 7 hari, bukan kecepatan berskala atau lintasan asap.</p>
+  <figcaption class="map-notes"><strong>Peta 2.</strong> Rerata PM2.5 tujuh hari dan vektor angin 10 meter berdasarkan raster MERRA-2 yang telah melalui QA Stage 9B. Sel yang ditampilkan adalah 43 pusat grid yang berada di dalam batas provinsi.</figcaption>
+</section>
 <p>Untuk membuktikan hubungan antara sumber kebakaran dan kualitas udara di kota penerima, kita masih membutuhkan analisis lintasan massa udara, data atmosfer dengan resolusi waktu yang lebih rapat, serta pengukuran kualitas udara di lokasi penerima.</p>
 <p>Tetapi setidaknya, dua peta ini membantu memperlihatkan bahwa api dan asap memiliki geografi yang berbeda. Wilayah yang mengalami kebakaran adalah satu hal. Wilayah yang mengalami peningkatan aerosol adalah hal lain. Dan wilayah tempat manusia menanggung dampak akhirnya bisa lebih luas lagi.</p>
 <p>Bagi saya, ini penting karena dampak karhutla tidak seharusnya dihitung hanya berdasarkan luas lahan yang terbakar. Ada biaya kesehatan, biaya rumah tangga, hilangnya hari kerja, terganggunya kegiatan sekolah, dan berbagai kerugian lain yang tidak tercatat pada raster satelit. Orang-orang yang menanggung biaya itu bahkan belum tentu memperoleh manfaat ekonomi dari aktivitas yang berlangsung di wilayah sumber kebakaran.</p>
